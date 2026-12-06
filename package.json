@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Protection for web forms and APIs: layered rate limits, proof-of-work challenges and spending caps.",
   "private": false,
-  "license": "SEE LICENSE IN LICENCA.md",
+  "license": "SEE LICENSE IN LICENSE.md",
   "author": "Sharadox <contact@sharadox.com>",
   "type": "module",
   "exports": {
@@ -21,9 +21,8 @@
   },
   "files": [
     "distribution",
-    "LICENCA.md",
     "LICENSE.md",
-    "NOTICE.md"
+    "source/license"
   ],
   "sideEffects": false,
   "engines": {
