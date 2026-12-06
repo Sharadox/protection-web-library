@@ -15,4 +15,4 @@
 - /used-challenge-prune: pruneUsedChallenges(database, { now? }) → number deleted
 - /rate-limit-prune: pruneRateLimits(database, { before: Date }) → number deleted
 - /spending-cap: spendFromCap(database, { name, limit, period: "day" | "month" (UTC) }, { now?, cost = 1 (positive integer) }) → { allowed, used, remaining, resetsAt }; atomic upsert; refused spends use nothing
-- License: Sharadox Open Source License 0.1.0
+- License: Sharadox Open Source License 0.3.0
