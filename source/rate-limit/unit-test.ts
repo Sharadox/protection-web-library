@@ -114,3 +114,19 @@ test("refuses a short secret and the same key twice", async () => {
   const twice = [layers("a")[0]!, layers("a")[0]!];
   await expect(limitRate(memory.database, twice, { secret })).rejects.toThrow('the key "contact:a" appears twice');
 });
+
+test("joins a caller's transaction: what it takes goes with that transaction", async () => {
+  const now = 1_000_000;
+  await memory.database.transaction().execute(async (transaction) => {
+    expect((await limitRate(transaction, layers("b@example.com"), { secret, now })).allowed).toBe(true);
+  });
+  await expect(
+    memory.database.transaction().execute(async (transaction) => {
+      expect((await limitRate(transaction, layers("b@example.com"), { secret, now })).allowed).toBe(true);
+      throw new Error("the caller fails");
+    }),
+  ).rejects.toThrow("the caller fails");
+  // The first took a token, the rolled-back one none: one more fits the per-contact capacity of 2.
+  expect((await limitRate(memory.database, layers("b@example.com"), { secret, now })).allowed).toBe(true);
+  expect((await limitRate(memory.database, layers("b@example.com"), { secret, now })).allowed).toBe(false);
+});

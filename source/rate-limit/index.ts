@@ -8,11 +8,17 @@ import type {
 } from "@sharadox/protection-web-library/rate-limit/type";
 import { takeToken } from "@sharadox/protection-web-library/token-bucket";
 
+/** Runs `work` in the transaction `database` already is, or in a new one (Postgres transactions don't nest). */
+const inTransaction = <Result>(
+  database: Kysely<ProtectionDatabase>,
+  work: (transaction: Kysely<ProtectionDatabase>) => Promise<Result>,
+): Promise<Result> => (database.isTransaction ? work(database) : database.transaction().execute(work));
+
 /**
  * Layered rate limiting in Postgres: the action goes ahead only when every layer (per contact, per address group,
  * per account, global…) has the tokens for it, and then it takes them from all of them at once; a blocked action
- * takes nothing. One transaction with the rows locked in a fixed order, so concurrent requests never exceed a
- * capacity and never deadlock. Keys are stored as HMACs, so the table holds no contacts or addresses.
+ * takes nothing. One transaction (the caller's, when `database` is one) with the rows locked in a fixed order, so
+ * concurrent requests never exceed a capacity and never deadlock. Keys are stored as HMACs, so the table holds no contacts or addresses.
  *
  * @example
  * const result = await limitRate(database, [
@@ -36,7 +42,7 @@ export async function limitRate(
   const hashed = layers
     .map((layer) => ({ ...layer, hash: createHmac("sha256", secret).update(layer.key).digest("base64url") }))
     .sort((a, b) => (a.hash < b.hash ? -1 : 1));
-  return database.transaction().execute(async (transaction) => {
+  return inTransaction(database, async (transaction) => {
     const at = new Date(now);
     await transaction
       .insertInto("rate_limit_bucket")

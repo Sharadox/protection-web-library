@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/protection-web-library`, newest first.
 
+## 0.2.1
+
+limitRate joins a caller's transaction (so an operation acting as an Application Account can rate limit)
+
 ## 0.2.0
 
 Actions named by their verb: `solution-redemption` → `solution-redeem`, `protection-migration` → `protection-migrate` (the old paths stay as deprecated aliases while other repositories import them); the type `Verification` → `VerifySolutionResult`.
