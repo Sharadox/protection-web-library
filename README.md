@@ -60,7 +60,7 @@ Use it with `clientAddress` from `@sharadox/web-library/client-address`.
 A challenge asks for a nonce such that SHA-256(`salt:nonce`) starts with `difficulty` zero bits.
 
 - **Signed:** the server keeps nothing until a solution comes back.
-- **Verification** returns `{ valid: true, id }` or `{ valid: false, reason: "signature" | "expired" | "work" }`. The
+- **`verifySolution`** returns (`VerifySolutionResult`) `{ valid: true, id }` or `{ valid: false, reason: "signature" | "expired" | "work" }`. The
   signature is compared in constant time, so the difficulty can't be lowered.
 - **One use per challenge:** store `id` until `expiresAt` and refuse it after that.
 
@@ -84,7 +84,7 @@ Adds one bit per strike, which doubles the work, from `base` up to `maximum`.
 The building blocks of the solver. `sha256` is a synchronous FIPS 180-4 SHA-256, made for many small hashes. It is
 not for secrets.
 
-### `protection-migration`: `migrateProtection(database)`, `protectionMigrations`, `PROTECTION_MIGRATION_TABLE`
+### `protection-migrate`: `migrateProtection(database)`, `protectionMigrations`, `PROTECTION_MIGRATION_TABLE`
 
 Creates `rate_limit_bucket`, `spending_cap_usage` and `used_challenge`, every row with a UUIDv7 `id` (challenge ids
 are UUIDv7 too). Type a Kysely instance with `ProtectionDatabase`
@@ -110,7 +110,7 @@ const result = await limitRate(
 );
 ```
 
-### `solution-redemption`: `redeemSolution(database, solution, { secret, now? })`
+### `solution-redeem`: `redeemSolution(database, solution, { secret, now? })`
 
 `verifySolution` plus spending it: a valid solution counts once (its challenge id is kept until the challenge
 expires), so a solved challenge can't be replayed. Reasons: `signature`, `expired`, `work`, `used`.
@@ -124,6 +124,11 @@ For a daily job. Pick `before` so that every bucket untouched since then would b
 
 A hard cap per UTC day or month on anything that costs money. Past the limit it refuses: pause and alert, never
 spend. It is one atomic statement, and a refused spend uses nothing.
+
+### Old paths
+
+`solution-redemption` and `protection-migration` re-export `solution-redeem` and `protection-migrate` under the same
+names, marked deprecated. They go once nothing imports them.
 
 ## License
 

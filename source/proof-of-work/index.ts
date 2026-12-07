@@ -5,7 +5,7 @@ import type {
   Challenge,
   CreateChallengeOptions,
   Solution,
-  Verification,
+  VerifySolutionResult,
   VerifySolutionOptions,
 } from "@sharadox/protection-web-library/proof-of-work/type";
 
@@ -51,7 +51,7 @@ export function createChallenge({
 export function verifySolution(
   { challenge, nonce }: Solution,
   { secret, now = Date.now() }: VerifySolutionOptions,
-): Verification {
+): VerifySolutionResult {
   checkSecret(secret);
   const { signature, ...fields } = challenge;
   const expected = Buffer.from(sign(secret, fields));
