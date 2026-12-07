@@ -6,6 +6,10 @@ What changed in each version of `@sharadox/protection-web-library`, newest first
 
 Actions named by their verb: `solution-redemption` → `solution-redeem`, `protection-migration` → `protection-migrate` (the old paths stay as deprecated aliases while other repositories import them); the type `Verification` → `VerifySolutionResult`.
 
+## 0.1.1
+
+- Start @sharadox/protection-web-library from the Sharadox library template
+
 ## 0.1.0
 
 First version:
