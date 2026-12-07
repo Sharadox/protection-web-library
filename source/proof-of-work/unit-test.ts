@@ -1,13 +1,15 @@
 import { expect, test } from "vitest";
 import { createChallenge, verifySolution } from "@sharadox/protection-web-library/proof-of-work";
 import { solveChallenge } from "@sharadox/protection-web-library/proof-of-work-solver";
+import type { VerifySolutionResult } from "@sharadox/protection-web-library/proof-of-work/type";
 
 const secret = "a test secret that is long enough to sign with";
 
 test("a solved challenge verifies, once per id", async () => {
   const challenge = createChallenge({ secret, difficulty: 8, now: 0 });
   const nonce = await solveChallenge(challenge);
-  expect(verifySolution({ challenge, nonce }, { secret, now: 1_000 })).toEqual({ valid: true, id: challenge.id });
+  const result: VerifySolutionResult = verifySolution({ challenge, nonce }, { secret, now: 1_000 });
+  expect(result).toEqual({ valid: true, id: challenge.id });
 });
 
 test("challenges are unique and expire after five minutes by default", () => {

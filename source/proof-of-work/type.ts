@@ -17,7 +17,8 @@ export interface Solution {
 }
 
 /** A valid solution (with the id to mark as used) or why not. */
-export type Verification = { valid: true; id: string } | { valid: false; reason: "signature" | "expired" | "work" };
+export type VerifySolutionResult =
+  { valid: true; id: string } | { valid: false; reason: "signature" | "expired" | "work" };
 
 export interface CreateChallengeOptions {
   /** At least 32 characters, from the environment; never sent to the browser. */

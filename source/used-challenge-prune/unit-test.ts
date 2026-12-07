@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test } from "vitest";
 import { createMemoryDatabase } from "@sharadox/database-web-library/memory-database";
 import type { MemoryDatabase } from "@sharadox/database-web-library/memory-database/type";
 import type { ProtectionDatabase } from "@sharadox/protection-web-library/protection-database/type";
-import { migrateProtection } from "@sharadox/protection-web-library/protection-migration";
+import { migrateProtection } from "@sharadox/protection-web-library/protection-migrate";
 import { pruneUsedChallenges } from "@sharadox/protection-web-library/used-challenge-prune";
 
 let memory: MemoryDatabase<ProtectionDatabase>;

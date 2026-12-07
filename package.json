@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/protection-web-library",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Protection for web forms and APIs: layered rate limits, proof-of-work challenges and spending caps.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",

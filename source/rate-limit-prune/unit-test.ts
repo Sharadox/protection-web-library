@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test } from "vitest";
 import { createMemoryDatabase } from "@sharadox/database-web-library/memory-database";
 import type { MemoryDatabase } from "@sharadox/database-web-library/memory-database/type";
 import type { ProtectionDatabase } from "@sharadox/protection-web-library/protection-database/type";
-import { migrateProtection } from "@sharadox/protection-web-library/protection-migration";
+import { migrateProtection } from "@sharadox/protection-web-library/protection-migrate";
 import { limitRate } from "@sharadox/protection-web-library/rate-limit";
 import { pruneRateLimits } from "@sharadox/protection-web-library/rate-limit-prune";
 

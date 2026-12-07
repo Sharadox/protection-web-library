@@ -9,7 +9,7 @@ import type { SpendingCap, SpendOptions, SpendResult } from "@sharadox/protectio
  *
  * @example
  * const { allowed } = await spendFromCap(database, { name: "email-send", limit: 2_000, period: "day" });
- * if (!allowed) return pauseSending();
+ * if (!allowed) return delayEmails();
  */
 export async function spendFromCap(
   database: Kysely<ProtectionDatabase>,
