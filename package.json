@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/protection-web-library",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Protection for web forms and APIs: layered rate limits, proof-of-work challenges and spending caps.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",
@@ -52,8 +52,8 @@
     "*.{json,md,yml,yaml}": "prettier --write"
   },
   "dependencies": {
-    "@sharadox/database-web-library": "^0.8.1",
-    "@sharadox/web-library": "^0.12.1",
+    "@sharadox/database-web-library": "^0.9.0",
+    "@sharadox/web-library": "^0.14.0",
     "kysely": "^0.28.19"
   },
   "devDependencies": {
