@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/protection-web-library`, newest first.
 
+## 0.2.4
+
+Documentation from its JSDoc: documentation.json, llms.txt and a short README, written by documentation-generate; a shorter agent guide.
+
 ## 0.2.3
 
 Release: Sharadox Calendar and Sharadox Credentials
